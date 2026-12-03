@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The published package no longer ships `DESIGN.md`.** Moving the file into
+  `docs/` put it back into the tarball, because `files` lists the whole `docs`
+  directory — contradicting the guarantee in `DESIGN.md` §889. `files` now
+  excludes it explicitly (`!docs/DESIGN.md`) and the stale root-level
+  `"DESIGN.md"` entry is gone. Package size drops from 105.7 kB to 75.7 kB.
+
+### Changed
+
+- Documentation no longer leaks a private workspace name: the `memory_write`
+  tool description, the capture test fixture and the `DESIGN.md` examples now
+  use a neutral `acme-web` placeholder. The tool description is sent to the
+  model verbatim and ships in the package.
+- `CONTRIBUTING.md`: the repository layout points at `docs/DESIGN.md`, and the
+  profile link example uses a portable `/absolute/path` instead of a
+  Windows-only drive letter.
+- `docs/DESIGN.md`: the status line no longer claims the code lives in
+  `plugins/dsh-memory/`, and the Electron probe uses a generic install path.
+
+### Tests
+
+- `plugin-smoke.test.mjs` was named "registers 8 tools" while asserting 9.
+
 ## [0.2.1] - 2026-12-03
 
 ### Fixed

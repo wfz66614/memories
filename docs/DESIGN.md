@@ -1,6 +1,6 @@
 # dsh-memory 插件设计
 
-> 状态：**P0 已实现**（2026-12-02）；代码、测试与插件元数据在 `plugins/dsh-memory/`；实现记录见 §17。
+> 状态：**P0 已实现**（2026-12-02）；本文是抽取前的设计稿，正文里的 `plugins/dsh-memory/` 指当时的单仓路径，代码现已独立为 `dsh-memory` 仓库；实现记录见 §17。
 > 目标：把本工作区里「记忆 + 记忆整理」的能力从 SurfCore / QQ 桥接中抽出来，做成一个可独立安装、可给别人用的 DSH 插件。
 > 选定范围（已与用户确认）：**记忆图引擎** + **Agent 工具** + **定时整理**；暂不做设置页 UI，暂不做自动抽取/自动注入。
 > 本文是实现前的唯一依据；实现完成后，把「已验证 / 偏离 / 未验证」追加到文末。
@@ -35,7 +35,7 @@
 用 Electron 自带的 Node 跑探针（不装插件）：
 
 ```bash
-ELECTRON_RUN_AS_NODE=1 "F:\deepseek\DeepSeek Harness.exe" -e "...node:sqlite..."
+ELECTRON_RUN_AS_NODE=1 "<DSH install>/DeepSeek Harness.exe" -e "...node:sqlite..."
 ```
 
 结果：
@@ -372,7 +372,7 @@ CREATE TABLE IF NOT EXISTS deletions (
 | 形式 | 例子 | 用途 |
 | --- | --- | --- |
 | `global` | `global` | 默认；跨会话共享 |
-| `project:<slug>` | `project:theSerectPlace` | 按工作目录/项目隔离 |
+| `project:<slug>` | `project:acme-web` | 按工作目录/项目隔离 |
 | `session:<id>` | `session:abc` | 只在当前会话用 |
 
 `visibility`：
@@ -689,7 +689,7 @@ Agent → memory_write({
   text: "这个项目用 pnpm，不要用 npm。",
   tags: ["convention","tooling"],
   importance: 80,
-  scope: "project:theSerectPlace",
+  scope: "project:acme-web",
   visibility: "summary"
 })
 
@@ -919,7 +919,7 @@ export function apply(ctx, config) {
 | `review.test.mjs` | 四类候选；archive/unarchive/core/un-core/merge/edit；merge 移边；核心 30 上限；批量 20 上限；非法 id |
 | `maint.test.mjs` | R<0.15 归档；core 不归档；同日不重复；隔日补跑；精确去重保留最早；容量 90% 收敛；备份文件生成/清理 |
 | `import.test.mjs` | 临时 fixture DB；计数；scope 前缀；archived/core 保留；幂等；dryRun 不写；源库 mtime 不变 |
-| `plugin-smoke.test.mjs` | 假 ctx（tools/timer/effect）；注册 8 个工具；卸载释放；`tools.readOnly`；Config 默认值 |
+| `plugin-smoke.test.mjs` | 假 ctx（tools/timer/effect）；注册 9 个工具；卸载释放；`tools.readOnly`；Config 默认值 |
 
 ### 12.2 集成/冒烟
 

@@ -21,10 +21,10 @@
     "test",
     "locale",
     "docs",
+    "!docs/DESIGN.md",
     "cordis.patch.yml",
     "icon.svg",
     "README.md",
-    "DESIGN.md",
     "CHANGELOG.md",
     "LICENSE"
   ],

@@ -7,7 +7,7 @@ import {
 } from '../lib/capture.js';
 import { normalizeConfig } from '../lib/config.js';
 
-function fakeSession({ cwd = 'F:\\theSerectPlace', texts = [], toolNames = [] } = {}) {
+function fakeSession({ cwd = 'C:\\work\\acme-web', texts = [], toolNames = [] } = {}) {
   const events = [];
   for (const text of texts) {
     events.push({ type: 'user/message', data: { message: { role: 'user', content: [{ type: 'text', text }] } } });
@@ -39,7 +39,7 @@ test('L3：识别决策/偏好', () => {
 test('scope 按会话 cwd 推导；最后一条用户消息可读', () => {
   const config = normalizeConfig({});
   const session = fakeSession({ texts: ['第一条', '第二条'] });
-  assert.equal(scopeFromSession(session, config), 'project:theSerectPlace');
+  assert.equal(scopeFromSession(session, config), 'project:acme-web');
   assert.equal(lastUserMessage(session), '第二条');
 });
 
@@ -53,7 +53,7 @@ test('L1 捕获：写入本工作区、source=explicit', () => {
     assert.ok(result?.id);
     const row = t.store.db.prepare('SELECT * FROM memories WHERE id = ?').get(result.id);
     assert.equal(row.source, 'explicit');
-    assert.equal(row.scope, 'project:theSerectPlace');
+    assert.equal(row.scope, 'project:acme-web');
     assert.equal(row.visibility, 'secret', '自动捕获默认 secret，不出本工作区');
     assert.equal(row.text, '这个项目用 pnpm，不要用 npm');
   } finally {

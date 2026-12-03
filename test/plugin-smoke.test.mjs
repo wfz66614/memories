@@ -30,7 +30,7 @@ function fakeCtx() {
   };
 }
 
-test('注册 8 个工具、写/搜/统计、卸载释放', async () => {
+test('注册 9 个工具、写/搜/统计、卸载释放', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-memory-plugin-'));
   const fake = fakeCtx();
   try {

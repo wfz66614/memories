@@ -27,7 +27,7 @@ lib/api.js          loopback HTTP API used by the settings page
 lib/redact.js       secret scrubbing before writes
 test/               node:test suites
 docs/DETAIL.md      user-facing manual
-DESIGN.md           design notes and data model
+docs/DESIGN.md      design notes and data model
 ```
 
 ## Local dev loop
@@ -38,7 +38,7 @@ DESIGN.md           design notes and data model
    `~/.dsh/profiles/<profile>/package.json`, the dependency is a local link:
 
    ```json
-   "dsh-memory": "link:F:/path/to/dsh-memory"
+   "dsh-memory": "link:/absolute/path/to/dsh-memory"
    ```
 
    Then run `pnpm install` in that profile directory, or replace the
