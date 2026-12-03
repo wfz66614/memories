@@ -9,14 +9,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The settings page silently cut the list at 50 records.** `GET /state` returned
+  `items` and nothing else, so a library with 428 records looked like 50 with no
+  hint. `state()` now returns `total` / `offset` / `limit` / `hasMore`, the page
+  shows `n of total`, and "load more" appends the next page. Search paginates too,
+  via a new `offset` argument on `searchMemories`.
+- **`detail` disappeared past the 20th record.** `getMemories` caps its id list at
+  20; `state()` passed all 50 ids in one call, so items 21–50 came back as summary
+  views without `detail`. Ids are now fetched in chunks of 20.
+- **A failed request was reported as "no matching records".** The empty branch keyed
+  off `stats === null`, so a locked database rendered an empty state. Load failures
+  now get their own panel with the underlying message and a retry button, and the
+  page keeps the last good list instead of blanking it.
+- **Errors were printed twice and upper-cased.** The footer status had
+  `text-transform:uppercase`, turning `database is locked` into a shout, and the same
+  message appeared both as a banner and in the status line. Action errors and load
+  errors are now separate; neither is upper-cased.
+- **Search races.** Rapid typing could land an older response last. Requests carry a
+  sequence number and stale ones are dropped.
+- **Hardcoded Chinese in the English UI.** Maintain and export receipts were built
+  from literal Chinese strings. All user-facing text now goes through the locale
+  dictionaries with `{placeholder}` interpolation.
 - **The published package no longer ships `DESIGN.md`.** Moving the file into
   `docs/` put it back into the tarball, because `files` lists the whole `docs`
   directory — contradicting the guarantee in `DESIGN.md` §889. `files` now
   excludes it explicitly (`!docs/DESIGN.md`) and the stale root-level
   `"DESIGN.md"` entry is gone. Package size drops from 105.7 kB to 75.7 kB.
 
+### Added
+
+- **Retrievability is visible.** Each card shows `R0.62 · fuzzy` with a colour per
+  band, plus the `detail` line, so the forgetting curve is no longer invisible.
+- **Search shows why a record matched** — keyword reasons, relation reasons, score —
+  and highlights the matched terms in the text and detail.
+- **Sort, filter, bulk actions.** Sort by recency / created / importance / oldest /
+  least-recently-seen; filter by memory strength (`clear` / `fuzzy` / `dim`); select
+  several records and archive them at once.
+- **Richer write form.** Title, detail, entities, a live "will be written to
+  <scope>" note, a target-scope picker, `Ctrl+Enter` to submit and `Esc` to close.
+- **Import.** `POST /api/import` plus a file picker accept exported JSONL or JSON,
+  reusing `addMemory` so re-importing the same file merges instead of duplicating.
+  Import and export now round-trip.
+- Engine additions: `listMemories({ minImportance, band })` and
+  `searchMemories({ offset })`.
+
 ### Changed
 
+- The narrow-window layout no longer pushes each card's index onto its own line and
+  no longer indents the action row by 36px.
+- `fmtShort` includes the year for records from previous years.
+- Visibility options, header chips and sort/band labels are localized instead of
+  showing raw enum values or hardcoded English.
+- Disabled primary buttons render as outlines rather than a washed-out amber block.
 - Documentation no longer leaks a private workspace name: the `memory_write`
   tool description, the capture test fixture and the `DESIGN.md` examples now
   use a neutral `acme-web` placeholder. The tool description is sent to the

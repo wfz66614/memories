@@ -38,7 +38,10 @@ policy, to verify facts against files before acting on them.
 - **Nine tools** — `memory_write`, `memory_search`, `memory_get`, `memory_forget`,
   `memory_review`, `memory_link`, `memory_maintain`, `memory_stats`, `memory_export`.
 - **A settings page** (`Settings → 记忆库`) to browse, search, pin, archive, delete,
-  write and export without going through the agent.
+  write, import and export without going through the agent. The list paginates,
+  sorts by recency / importance, filters by memory strength, and badges every record
+  with its current retrievability so "remembered" and "almost forgotten" no longer
+  look identical.
 - **R-only forgetting.** One retrievability formula — importance, emotional weight,
   recall count, recency — decides what dims. Archived memories are recoverable;
   deleted memories keep a snapshot in `deletions.jsonl`.
