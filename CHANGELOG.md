@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The L3 reminder went permanently silent after three nudges.** `capture.maybeNudge`
+  kept a lifetime `count` and bailed once it reached `nudgeCooldownTurns`, turning the
+  documented "at most one reminder every N turns" cooldown into a hard cap of three
+  reminders per agent, forever. Cooldown is now measured in turns only, so a long
+  session keeps getting reminded.
+- **A plugin-injected reminder shadowed the real user message.** `lastUserMessage()`
+  accepted every `user/message` event, including the plugin's own `<system-reminder>`,
+  so the next turn's L1/L4 capture ran against the reminder text — L1 could miss a
+  genuine "记住…" and L4 could extract the quoted copy instead of what the user said.
+  Events whose `source.kind` is `plugin` are now skipped.
+
 - **The settings page silently cut the list at 50 records.** `GET /state` returned
   `items` and nothing else, so a library with 428 records looked like 50 with no
   hint. `state()` now returns `total` / `offset` / `limit` / `hasMore`, the page

@@ -174,3 +174,66 @@ test('L4 抽取：模型返回 JSON 时写 source=auto，限频生效', async ()
     t.cleanup();
   }
 });
+
+test('L3 冷却按轮计：过了冷却轮会继续提醒，不是终身 3 次上限', () => {
+  const t = makeTempStore();
+  try {
+    const config = normalizeConfig({});
+    const capture = createCapture({ store: t.store, config, log: () => {} });
+    const agent = { id: 'agent-long', inject: () => {} };
+    const marks = [];
+    for (let turn = 1; turn <= 12; turn += 1) {
+      const session = {
+        id: 'session-long',
+        header: { cwd: 'C:\\work\\acme-web' },
+        seq: turn,
+        ownEvents: () => [{
+          type: 'user/message',
+          data: { message: { role: 'user', content: [{ type: 'text', text: `第${turn}轮：我们决定这个项目统一用 pnpm` }] } },
+        }],
+      };
+      marks.push(capture.maybeNudge(agent, session) ? 'Y' : 'N');
+    }
+    // 冷却 3 轮：第 1、4、7、10 轮提醒，其余轮沉默
+    assert.equal(marks.filter((mark) => mark === 'Y').length, 4, `实际：${marks.join(' ')}`);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('lastUserMessage 跳过插件注入的提醒，L1 仍按真实用户消息触发', () => {
+  const t = makeTempStore();
+  try {
+    const config = normalizeConfig({});
+    const session = {
+      id: 'session-shadow',
+      header: { cwd: 'C:\\work\\acme-web' },
+      seq: 3,
+      ownEvents: () => [
+        {
+          type: 'user/message',
+          data: { message: { role: 'user', content: [{ type: 'text', text: '记住：这个项目用 pnpm' }], source: { kind: 'user' } } },
+        },
+        {
+          type: 'user/message',
+          data: {
+            message: {
+              role: 'user',
+              content: [{ type: 'text', text: '<system-reminder>这轮里可能有一条值得记住的内容：「用 pnpm」</system-reminder>' }],
+              source: { kind: 'plugin', plugin: 'dsh-memory' },
+            },
+          },
+        },
+      ],
+    };
+    // 注入的提醒在事件序列末尾，但不能被当成"用户这轮说的话"
+    assert.equal(lastUserMessage(session), '记住：这个项目用 pnpm');
+    const capture = createCapture({ store: t.store, config, log: () => {} });
+    const result = capture.captureExplicit({ id: 'a' }, session);
+    assert.ok(result?.id, 'L1 应当仍能识别真实用户消息里的"记住"');
+    const row = t.store.db.prepare('SELECT text FROM memories WHERE id = ?').get(result.id);
+    assert.equal(row.text, '这个项目用 pnpm');
+  } finally {
+    t.cleanup();
+  }
+});
