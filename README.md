@@ -1,4 +1,4 @@
-# dsh-memory
+# dsh-three-drop-of-water-memory
 
 [![CI](../../actions/workflows/ci.yml/badge.svg?branch=main)](../../actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -28,7 +28,7 @@ Agent:  memory_search({ query: "pnpm package-manager convention", allScopes: tru
 | Session logs | *what happened*, verbatim | expensive to read back |
 | `AGENTS.md` / docs | *what the rules are* | always in context |
 | Skills | *how to do it* | procedural only |
-| **dsh-memory** | *what has been confirmed* | retrieved on demand, forgets |
+| **dsh-three-drop-of-water-memory** | *what has been confirmed* | retrieved on demand, forgets |
 
 Logs are evidence. Memories are leads. The agent is told, in two or three lines of
 policy, to verify facts against files before acting on them.
@@ -62,14 +62,28 @@ policy, to verify facts against files before acting on them.
 Requires **DSH `0.2.2-rc.3` or newer** and **Node 24** (the DSH desktop app ships its
 own runtime).
 
+**From npm** (once published):
+
 ```bash
-git clone https://github.com/OWNER/dsh-memory.git
+plugin_manager install_bundle target=dsh-three-drop-of-water-memory
 ```
 
-Then point your DSH profile at the clone — in `~/.dsh/profiles/<profile>/package.json`:
+or in the app: *Plugins → Add plugin*, then enter the package name.
+
+**From this repository:**
+
+```bash
+git clone https://github.com/wfz66614/memories.git
+```
+
+Then *Plugins → Add plugin* and pick the cloned directory. With an agent, the same
+installation is `plugin_manager install_bundle target=/absolute/path/to/memories`.
+
+Manual alternative — point the profile at the clone, in
+`~/.dsh/profiles/<profile>/package.json`:
 
 ```json
-"dsh-memory": "link:/absolute/path/to/dsh-memory"
+"dsh-three-drop-of-water-memory": "link:/absolute/path/to/memories"
 ```
 
 Run `pnpm install` in that profile directory, restart DSH, and the nine tools plus the
@@ -78,9 +92,16 @@ settings page are available in new sessions.
 The plugin starts with an **empty database** on purpose: there is no importer, and it
 does not read memories from any other app.
 
+It was renamed from `dsh-memory` (that npm name belongs to an unrelated package); the
+data directory and its schema are unchanged, so memories written before the rename are
+still there.
+
+**Uninstalling the plugin does not delete your memories.** They stay in
+`~/.dsh/dsh-memory/<profile>/` — remove that directory yourself if you want them gone.
+
 ## Configuration
 
-Everything is configurable from *Settings → Plugins → dsh-memory* (changes restart the
+Everything is configurable from *Settings → Plugins → dsh-three-drop-of-water-memory* (changes restart the
 plugin) or from the `config:` block in `cordis.patch.yml`. The full table — every field,
 its default, and what it does — is in **[docs/DETAIL.md](docs/DETAIL.md#配置)**.
 

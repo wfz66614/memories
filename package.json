@@ -1,6 +1,6 @@
 {
-  "name": "dsh-memory",
-  "version": "0.2.1",
+  "name": "dsh-three-drop-of-water-memory",
+  "version": "0.2.2",
   "description": "Local, searchable, self-maintaining long-term memory for DSH agents",
   "type": "module",
   "main": "./index.js",
@@ -18,7 +18,6 @@
     "index.js",
     "client.js",
     "lib",
-    "test",
     "locale",
     "docs",
     "!docs/DESIGN.md",
@@ -43,6 +42,14 @@
   },
   "author": "wfz",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wfz66614/memories.git"
+  },
+  "homepage": "https://github.com/wfz66614/memories#readme",
+  "bugs": {
+    "url": "https://github.com/wfz66614/memories/issues"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

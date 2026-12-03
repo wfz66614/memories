@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Renamed the package to `dsh-three-drop-of-water-memory`.** The npm name
+  `dsh-memory` belongs to an unrelated package, and npm rejects capital letters in
+  new package names (so `dsh-threeDropOfWater-memory` itself is not publishable).
+  The data directory stays `~/.dsh/dsh-memory/<profile>/` and its schema is
+  unchanged, so existing memories need no migration — reinstall the bundle under
+  the new name (version 0.2.2) and it reads the same database.
+
 ### Fixed
 
 - **The L3 reminder went permanently silent after three nudges.** `capture.maybeNudge`

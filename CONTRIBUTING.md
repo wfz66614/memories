@@ -1,4 +1,4 @@
-# Contributing to dsh-memory
+# Contributing to dsh-three-drop-of-water-memory
 
 Thanks for taking the time to contribute. This document covers the layout, the
 local dev loop, and the few rules that have already caused production incidents.
@@ -38,11 +38,11 @@ docs/DESIGN.md      design notes and data model
    `~/.dsh/profiles/<profile>/package.json`, the dependency is a local link:
 
    ```json
-   "dsh-memory": "link:/absolute/path/to/dsh-memory"
+   "dsh-three-drop-of-water-memory": "link:/absolute/path/to/memories"
    ```
 
    Then run `pnpm install` in that profile directory, or replace the
-   `node_modules/dsh-memory` symlink by hand.
+   `node_modules/dsh-three-drop-of-water-memory` symlink by hand.
 
 3. **Restart DSH.** Plugin modules are loaded into memory at startup — editing
    `lib/*.js` has no effect until the app (or the plugin) is restarted. Disabling

@@ -1,4 +1,4 @@
-# dsh-memory
+# dsh-three-drop-of-water-memory
 
 给 DSH Agent 的**本地长期记忆层**：跨会话的事实、偏好、决策与关系，按需检索、按 R 衰减、按 scope 隔离。
 
@@ -7,7 +7,7 @@
 - 日志记「发生过什么」（逐字、完整、贵）；
 - 文档 / `AGENTS.md` 记「规定是什么」（常驻上下文）；
 - skills 记「怎么做」（程序性知识）；
-- **dsh-memory 记「已经确认过的事实」**（按需检索、会遗忘、可整理）。
+- **dsh-three-drop-of-water-memory 记「已经确认过的事实」**（按需检索、会遗忘、可整理）。
 
 ## 安装
 
@@ -16,13 +16,13 @@
 **从源码链接（开发时用这个）**
 
 ```bash
-git clone https://github.com/OWNER/dsh-memory.git
+git clone https://github.com/wfz66614/memories.git
 ```
 
 在 `~/.dsh/profiles/<profile>/package.json` 的 `dependencies` 里加一行，指向 clone 下来的绝对路径：
 
 ```json
-"dsh-memory": "link:/absolute/path/to/dsh-memory"
+"dsh-three-drop-of-water-memory": "link:/absolute/path/to/memories"
 ```
 
 然后在该 profile 目录跑 `pnpm install`，重启 DSH。
@@ -162,7 +162,7 @@ Agent → memory_search({ query: "pnpm 包管理器 约定", allScopes: true })
 
 ## 配置
 
-在 `cordis.patch.yml` 的 `config` 里改，或在 Plugins → dsh-memory 的配置面板改（会重启插件）。
+在 `cordis.patch.yml` 的 `config` 里改，或在 Plugins → dsh-three-drop-of-water-memory 的配置面板改（会重启插件）。
 
 | 字段 | 默认 | 说明 |
 | --- | --- | --- |
