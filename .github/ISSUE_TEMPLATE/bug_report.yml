@@ -1,0 +1,97 @@
+name: Bug report
+description: Something broke — a tool failed, the settings page misbehaved, or a session died.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The fastest way to get this fixed is a session log
+        excerpt — most dsh-memory bugs show up there before anywhere else.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, what actually happened?
+      placeholder: |
+        I asked the agent to remember a preference. The tool returned an error
+        instead of writing the memory.
+    validations:
+      required: true
+
+  - type: textarea
+    id: error-text
+    attributes:
+      label: Exact error text
+      description: |
+        Paste the error verbatim — do not paraphrase. Session logs live in
+        `~/.dsh/sessions/<workspace>/session-<id>/session.v4.jsonl.zstd`
+        (zstd-compressed JSONL). Grep it, or copy the message from the UI.
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH version
+      placeholder: "0.2.2-rc.3"
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: dsh-memory version
+      description: From `package.json`, or the plugin list in Settings.
+      placeholder: "0.2.1"
+    validations:
+      required: true
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node version
+      description: The runtime DSH actually uses, not necessarily the one in your shell.
+      placeholder: "v24.21.0"
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 23H2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant config
+      description: The `config:` block for `dsh-memory` in your profile's `cordis.patch.yml`, with secrets removed.
+      render: yaml
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: isolate
+    attributes:
+      label: Isolation
+      description: Plugins interact in surprising ways; this narrows it down fast.
+      options:
+        - label: I reproduced this with all other plugins disabled.
+          required: false
+        - label: This started after upgrading dsh-memory or DSH.
+          required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for the same error text.
+          required: true
+        - label: I removed API keys, tokens and personal data from everything pasted above.
+          required: true

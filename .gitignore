@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Local data — never commit a memory database
+*.db
+*.db-wal
+*.db-shm
+deletions.jsonl
+backups/
+exports/
+
+# DSH / ops artifacts
+.dsh-ops-update-*.lock
+*.log
+
+# Test & coverage output
+coverage/
+.nyc_output/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

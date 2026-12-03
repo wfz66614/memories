@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "记忆",
+    "description": "给 DSH Agent 一套本地、可检索、会遗忘、可整理的长期记忆：9 个 memory_* 工具 + 每日整理。",
+    "detail": "docs/DETAIL.md"
+  }
+}

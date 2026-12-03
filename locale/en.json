@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Memory",
+    "description": "Local, searchable, self-maintaining long-term memory for DSH agents: nine memory_* tools plus daily upkeep.",
+    "detail": "docs/DETAIL.md"
+  }
+}

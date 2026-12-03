@@ -1,0 +1,56 @@
+{
+  "name": "dsh-memory",
+  "version": "0.2.1",
+  "description": "Local, searchable, self-maintaining long-term memory for DSH agents",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none \"test/*.test.mjs\"",
+    "test:watch": "node --test --watch --test-isolation=none \"test/*.test.mjs\""
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "test",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "DESIGN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "agent-memory",
+    "long-term-memory",
+    "sqlite",
+    "fts5",
+    "bm25",
+    "retrievability"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "author": "wfz",
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}
