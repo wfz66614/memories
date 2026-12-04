@@ -1,14 +1,17 @@
 /**
- * dsh-memory —— 客户端半边：DSH 设置里的「记忆库」窗口。
+ * dsh-three-drop-of-water-memory —— 客户端半边：DSH 设置里的「记忆库」窗口。
  *
  * 视觉参考鹰角（Arknights）的界面语言：切角面板、细切线、等宽小字标签、
  * 警示琥珀色、扫描线纹理、编号索引。底色与正文继承宿主主题，只额外叠加
  * 少量自有强调色，保证明暗两套主题下都可读。
  *
- * 数据流：本组件 ⇄ /dsh-memory/api/*（同源 fetch）⇄ 宿主进程里的记忆库。
+ * 数据流：本组件 ⇄ /dsh-three-drop-of-water-memory/api/*（同源 fetch）⇄ 宿主进程里的记忆库。
  */
+const PLUGIN_ID = 'dsh-three-drop-of-water-memory';
+const API_BASE = `/${PLUGIN_ID}/api`;
+
 window.__ModuleLoader__.load({
-  id: 'dsh-memory',
+  id: PLUGIN_ID,
   factory(require) {
     const React = require('react');
     const {
@@ -20,7 +23,7 @@ window.__ModuleLoader__.load({
       useState,
     } = React;
 
-    const API = '/dsh-memory/api';
+    const API = API_BASE;
 
     // ── 文案 ────────────────────────────────────────────────────────
     const ZH = {
@@ -589,7 +592,7 @@ window.__ModuleLoader__.load({
     function useStyleTag() {
       useEffect(() => {
         const style = document.createElement('style');
-        style.setAttribute('data-dsh-memory', '1');
+        style.setAttribute('data-dsh-three-drop-of-water-memory', '1');
         style.textContent = CSS;
         document.head.appendChild(style);
         return () => { style.remove(); };
@@ -1289,10 +1292,10 @@ window.__ModuleLoader__.load({
       tr = (key) => DICT[key] ?? ZH[key] ?? key;
       try {
         if (ctx?.locale && typeof ctx.locale.register === 'function') {
-          ctx.effect(() => ctx.locale.register('dsh-memory', 'zh', ZH), 'dsh-memory: locale zh');
-          ctx.effect(() => ctx.locale.register('dsh-memory', 'en', EN), 'dsh-memory: locale en');
+          ctx.effect(() => ctx.locale.register(PLUGIN_ID, 'zh', ZH), `${PLUGIN_ID}: locale zh`);
+          ctx.effect(() => ctx.locale.register(PLUGIN_ID, 'en', EN), `${PLUGIN_ID}: locale en`);
           if (typeof ctx.locale.bind === 'function') {
-            const bound = ctx.locale.bind('dsh-memory');
+            const bound = ctx.locale.bind(PLUGIN_ID);
             if (typeof bound === 'function') tr = (key) => bound(key) || ZH[key] || key;
           }
         }
@@ -1300,10 +1303,10 @@ window.__ModuleLoader__.load({
 
       ctx.effect(
         () => ctx.slots.inject('settings.section', () => ctx.slots.register(
-          { name: 'settings.section', id: 'dsh-memory', order: 17, label: () => tr('nav') },
+          { name: 'settings.section', id: PLUGIN_ID, order: 17, label: () => tr('nav') },
           MemorySection,
-        ), 'dsh-memory: settings section'),
-        'dsh-memory: settings section',
+        ), `${PLUGIN_ID}: settings section`),
+        `${PLUGIN_ID}: settings section`,
       );
     }
 

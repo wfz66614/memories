@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+/** 客户端 factory 的 id 必须等于包名，否则浏览器侧找不到模块（设置页就不出现）。 */
+const PACKAGE_NAME = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).name;
 
 /**
  * 客户端契约：用假的 ModuleLoader / React / ctx 跑一遍 client.js 的 factory 与 apply，
@@ -35,7 +39,7 @@ function fakeRequire() {
 
 test('client 契约：包一层 ModuleLoader，id 与包名一致', async () => {
   const def = await loadClient();
-  assert.equal(def.id, 'dsh-memory');
+  assert.equal(def.id, PACKAGE_NAME);
   assert.equal(typeof def.factory, 'function');
 });
 
@@ -69,7 +73,7 @@ test('client 契约：apply 注册到 settings.section 且 disposer 可调用', 
   module.apply(ctx);
   assert.equal(registered.length, 1);
   assert.equal(registered[0].options.name, 'settings.section');
-  assert.equal(registered[0].options.id, 'dsh-memory');
+  assert.equal(registered[0].options.id, PACKAGE_NAME);
   assert.equal(typeof registered[0].options.order, 'number');
   assert.equal(typeof registered[0].options.label, 'function');
   assert.equal(registered[0].options.label(), '记忆库');

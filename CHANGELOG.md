@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The settings API moved to its own route.** `/dsh-memory/api/*` became
+  `/dsh-three-drop-of-water-memory/api/*`, so a leftover install of the old bundle
+  cannot claim the same endpoints and leave the new page talking to the old plugin.
+
+### Fixed
+
+- **The settings page never appeared after the rename.** `client.js` registered its
+  ModuleLoader factory as `dsh-memory` while the package had been renamed, and the
+  browser resolves that factory by package name — so the client module was never
+  loaded. The host side kept working (tools, capture, writes), but Settings had no
+  Memory section. The factory id, the section id, the locale namespace and the API
+  base now all derive from the package name, and a test asserts that the factory id
+  equals `package.json`'s `name`.
+- **The data directory still followed the old package name.** The default is now
+  `~/.dsh/dsh-three-drop-of-water-memory/<profile>/`; when the legacy
+  `~/.dsh/dsh-memory/<profile>/` exists and the new one does not, the legacy path is
+  still used, so an existing database is not orphaned.
+
 - **Renamed the package to `dsh-three-drop-of-water-memory`.** The npm name
   `dsh-memory` belongs to an unrelated package, and npm rejects capital letters in
   new package names (so `dsh-threeDropOfWater-memory` itself is not publishable).

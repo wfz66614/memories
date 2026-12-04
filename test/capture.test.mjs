@@ -104,7 +104,7 @@ test('L3 注入的是 UserMessage 对象，不是裸字符串（回归：5064a33
     assert.equal(message.role, 'user');
     assert.equal(typeof message.id, 'string');
     assert.ok(message.id.length > 0);
-    assert.deepEqual(message.source, { kind: 'plugin', plugin: 'dsh-memory' });
+    assert.deepEqual(message.source, { kind: 'plugin', plugin: 'dsh-three-drop-of-water-memory' });
     assert.equal(message.content.length, 1);
     assert.equal(message.content[0].type, 'text');
     assert.match(message.content[0].text, /^<system-reminder>/);
@@ -118,10 +118,10 @@ test('注入闸门：字符串、缺 source、空 content 一律拦截', () => {
   assert.notDeepEqual(assertInjectableMessage('这轮有一条值得记住的内容'), []);
   assert.notDeepEqual(assertInjectableMessage(null), []);
   assert.notDeepEqual(assertInjectableMessage({ id: 'x', role: 'user', content: [{ type: 'text', text: 'hi' }] }), []);
-  assert.notDeepEqual(assertInjectableMessage({ id: 'x', role: 'user', content: [], source: { kind: 'plugin', plugin: 'dsh-memory' } }), []);
+  assert.notDeepEqual(assertInjectableMessage({ id: 'x', role: 'user', content: [], source: { kind: 'plugin', plugin: 'dsh-three-drop-of-water-memory' } }), []);
   assert.notDeepEqual(assertInjectableMessage({ id: 'x', role: 'user', content: [{ type: 'text', text: 'hi' }], source: { kind: 'plugin' } }), []);
   assert.deepEqual(
-    assertInjectableMessage({ id: 'x', role: 'user', content: [{ type: 'text', text: 'hi' }], source: { kind: 'plugin', plugin: 'dsh-memory' } }),
+    assertInjectableMessage({ id: 'x', role: 'user', content: [{ type: 'text', text: 'hi' }], source: { kind: 'plugin', plugin: 'dsh-three-drop-of-water-memory' } }),
     [],
   );
   // 只有空文本时根本不造消息
@@ -220,7 +220,7 @@ test('lastUserMessage 跳过插件注入的提醒，L1 仍按真实用户消息�
             message: {
               role: 'user',
               content: [{ type: 'text', text: '<system-reminder>这轮里可能有一条值得记住的内容：「用 pnpm」</system-reminder>' }],
-              source: { kind: 'plugin', plugin: 'dsh-memory' },
+              source: { kind: 'plugin', plugin: 'dsh-three-drop-of-water-memory' },
             },
           },
         },

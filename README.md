@@ -54,7 +54,7 @@ policy, to verify facts against files before acting on them.
 - **Scheduled upkeep.** Deterministic maintenance every 30 minutes (decay scan, exact
   dedupe, capacity, daily backup) plus an optional nightly self-review session that
   merges duplicates and promotes core memories.
-- **Local only.** SQLite + WAL under `~/.dsh/dsh-memory/<profile>/`. No telemetry, no
+- **Local only.** SQLite + WAL under `~/.dsh/dsh-three-drop-of-water-memory/<profile>/`. No telemetry, no
   sync, no third-party calls.
 
 ## Install
@@ -93,11 +93,12 @@ The plugin starts with an **empty database** on purpose: there is no importer, a
 does not read memories from any other app.
 
 It was renamed from `dsh-memory` (that npm name belongs to an unrelated package); the
-data directory and its schema are unchanged, so memories written before the rename are
-still there.
+schema is unchanged. The data directory now follows the new package name
+(`~/.dsh/dsh-three-drop-of-water-memory/<profile>/`), but if a database already exists
+at the old `~/.dsh/dsh-memory/<profile>/` path it is reused as-is, so nothing is lost.
 
 **Uninstalling the plugin does not delete your memories.** They stay in
-`~/.dsh/dsh-memory/<profile>/` — remove that directory yourself if you want them gone.
+`~/.dsh/dsh-three-drop-of-water-memory/<profile>/` — remove that directory yourself if you want them gone.
 
 ## Configuration
 
@@ -119,7 +120,7 @@ The ones people actually change:
 ## Storage
 
 ```text
-~/.dsh/dsh-memory/<profile>/
+~/.dsh/dsh-three-drop-of-water-memory/<profile>/
   memory.db        SQLite (WAL), FTS5 index
   deletions.jsonl  delete snapshots (last 500)
   backups/         daily VACUUM INTO snapshots (14 days)

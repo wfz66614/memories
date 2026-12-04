@@ -20,7 +20,7 @@ export const inject = ['tools'];
 
 function makeLogger() {
   return (...args) => {
-    try { console.log('[dsh-memory]', ...args); } catch {}
+    try { console.log('[dsh-three-drop-of-water-memory]', ...args); } catch {}
   };
 }
 
@@ -210,7 +210,7 @@ export function apply(ctx, rawConfig = {}) {
         log,
         runAutoReview: (options) => autoReview.run(options),
       });
-      log('设置页 API 已挂载：/dsh-memory/api/*');
+      log('设置页 API 已挂载：/dsh-three-drop-of-water-memory/api/*');
     } catch (error) {
       log(`挂载设置页 API 失败：${error?.message ?? error}`);
     }
@@ -244,7 +244,7 @@ export function apply(ctx, rawConfig = {}) {
         if (!systemPrompt || typeof systemPrompt.section !== 'function') return;
         try {
           const dispose = systemPrompt.section({
-            name: 'dsh-memory:usage',
+            name: 'dsh-three-drop-of-water-memory:usage',
             order: 1000,
             interpolate: false,
             text: POLICY_TEXT,
@@ -304,7 +304,7 @@ export function apply(ctx, rawConfig = {}) {
   }
 
   if (typeof ctx?.effect === 'function') {
-    ctx.effect(() => dispose, 'dsh-memory: lifecycle');
+    ctx.effect(() => dispose, 'dsh-three-drop-of-water-memory: lifecycle');
   }
 
   log(`就绪：库 ${paths.db}，只读=${config.tools.readOnly}`);

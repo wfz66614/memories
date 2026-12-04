@@ -53,7 +53,7 @@ Plugins → Add plugin → 选择插件目录，安装后新开会话即可使�
 `limit`、`offset`，回传 `total / offset / limit / hasMore`；`POST /import` 接受导出的
 JSONL / JSON 原文。
 
-接口在 `/dsh-memory/api/*`，只接受本机回环请求；写操作要求 `application/json`，并要求同源。
+接口在 `/dsh-three-drop-of-water-memory/api/*`，只接受本机回环请求；写操作要求 `application/json`，并要求同源。
 
 ## 9 个工具
 
@@ -147,7 +147,7 @@ Agent → memory_search({ query: "pnpm 包管理器 约定", allScopes: true })
 ## 存储
 
 ```text
-~/.dsh/dsh-memory/<profile>/
+~/.dsh/dsh-three-drop-of-water-memory/<profile>/
   memory.db        SQLite（WAL）
   deletions.jsonl  删除快照（最近 500 条）
   backups/         每日 VACUUM INTO 备份（保留 14 天）
@@ -167,7 +167,7 @@ Agent → memory_search({ query: "pnpm 包管理器 约定", allScopes: true })
 | 字段 | 默认 | 说明 |
 | --- | --- | --- |
 | `enabled` | `true` | 总开关 |
-| `dataDir` | `""` | 空 = `~/.dsh/dsh-memory/<profile>` |
+| `dataDir` | `""` | 空 = `~/.dsh/dsh-three-drop-of-water-memory/<profile>`（旧 `~/.dsh/dsh-memory/<profile>` 存在时沿用旧路径） |
 | `toolPrefix` | `memory` | 工具前缀 |
 | `defaultScope` | `global` | 默认 scope |
 | `defaultVisibility` | `summary` | secret / summary / public |
